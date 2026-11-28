@@ -15,9 +15,9 @@ matching projects and listings that need review to the owner's private chat.
 
 ## Tech stack
 
-Node.js, TypeScript, grammY, Google APIs Client Library, and SQLite via
-`node:sqlite`. HTML parsing uses `node-html-parser` and `css-tree`. Tests use
-Vitest.
+Node.js, TypeScript, grammY, Google APIs Client Library, SQLite via
+`node:sqlite`, and Docker. HTML parsing uses `node-html-parser` and `css-tree`.
+Tests use Vitest.
 
 ## Architecture and integrations
 
@@ -38,6 +38,17 @@ Vitest.
    outcomes in `.local-state/`. It reserves a project ID before sending.
    Failed or ambiguous sends are recorded as
    `delivery_unknown` without automatic retries. [SQLite store](src/monitor/store.ts)
+
+## Deployment and verification
+
+The bot was successfully deployed as a Docker container on a Linux VPS. One
+new Kwork digest produced five Telegram notifications. Later passes sent no
+duplicates. After a container restart, monitoring resumed with the saved Gmail
+cursor and all five delivery records.
+
+A consistent SQLite backup and its guard files were restored from an encrypted
+Restic repository into a separate directory. The restored files matched their SHA-256 hashes, and
+SQLite `integrity_check` passed.
 
 ## Configuration and startup
 
